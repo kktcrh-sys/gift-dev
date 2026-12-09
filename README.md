@@ -36,7 +36,7 @@ WhatsApp number, phone, email, GST label: admin → Site settings. Header and fo
 See `.env.example`. The important ones: `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (migrations), `PAYLOAD_SECRET`, `APP_MODE`, `NEXT_PUBLIC_SERVER_URL` (this app's own address), `BLOB_READ_WRITE_TOKEN`, `REVALIDATE_SECRET` + `SITE_REVALIDATE_URL` (admin refreshes the shop), `RESEND_API_KEY` + `SALES_INBOX_EMAIL` + `ENQUIRY_FROM_EMAIL` (emails), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET_KEY` (spam check), `NEXT_PUBLIC_GA_ENABLED` + `NEXT_PUBLIC_GA_MEASUREMENT_ID` (analytics: events `add_to_enquiry`, `generate_lead`, `contact_whatsapp`, `contact_call`).
 
 ## Database changes
-The schema is owned by Payload and never auto-pushed. Change a collection, then `npm run migrate:create -- <name>`, commit the file in `src/migrations/`, and `npm run migrate`. The admin's production build runs migrations and refreshes the shop's read-only database permissions (`npm run site-role`) by itself. Sample content: `npm run seed` and `npm run seed:clean`.
+The schema is owned by Payload and never auto-pushed. Change a collection, then `npm run migrate:create -- <name>`, commit the file in `src/migrations/`, and `npm run migrate`. Every admin build (any Vercel environment, unless `APP_MODE=site`) runs migrations and refreshes the shop's read-only database permissions (`npm run site-role`) by itself. Sample content: `npm run seed` and `npm run seed:clean`.
 
 ## Deploy
 From the repo root: link the right project (`npx vercel link --yes --project gift` for the shop, `gift-admin` for the admin), check `.vercel/project.json`, then `npx vercel deploy --prod -y`. Always deploy the admin first when a migration is included.

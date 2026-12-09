@@ -23,7 +23,7 @@
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_DIRECT=true payload migrate:create",
     "migrate:status": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_DIRECT=true payload migrate:status",
     "create-admin": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_DIRECT=true payload run scripts/create-admin.ts",
-    "vercel-build": "if [ \"$VERCEL_ENV\" = \"production\" ] && [ \"$APP_MODE\" != \"site\" ]; then npm run migrate && npm run site-role; fi && npm run build",
+    "vercel-build": "if [ \"$APP_MODE\" != \"site\" ]; then npm run migrate && npm run site-role; fi && npm run build",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_DIRECT=true payload run scripts/seed.ts",
     "seed:clean": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_DIRECT=true SEED_MODE=clean payload run scripts/seed.ts",
     "promote-owner": "cross-env NODE_OPTIONS=--no-deprecation PAYLOAD_DB_DIRECT=true payload run scripts/promote-owner.ts",
