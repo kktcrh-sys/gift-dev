@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
-import { Cinzel, Cormorant_Garamond, Inter } from 'next/font/google'
+import { Fraunces, Nunito } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
@@ -18,18 +18,12 @@ import { draftMode } from 'next/headers'
 import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
-const cormorant = Cormorant_Garamond({
+// Friendly, rounded type: Nunito for text and labels, soft Fraunces for headings
+const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito', display: 'swap' })
+const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-  display: 'swap',
-})
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-cinzel',
+  variable: '--font-fraunces',
   display: 'swap',
 })
 
@@ -38,7 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html
-      className={cn(inter.variable, cormorant.variable, cinzel.variable, GeistMono.variable)}
+      className={cn(nunito.variable, fraunces.variable, GeistMono.variable)}
       lang="en-IN"
       suppressHydrationWarning
     >

@@ -134,14 +134,14 @@ export const EnquiryForm: React.FC<Props> = ({ whatsappNumber, phone, turnstileS
       <section aria-labelledby="list-heading">
         <h2
           id="list-heading"
-          className="border-b border-gold/30 pb-3 text-3xl font-normal text-midnight"
+          className="border-b border-marigold/30 pb-3 text-3xl font-normal text-cocoa"
         >
           Your gifts{' '}
           {items.length > 0 && <span className="text-muted-foreground">({items.length})</span>}
         </h2>
 
         {items.length === 0 ? (
-          <div className="mt-4 border border-dashed border-gold/50 bg-alabaster p-8 text-center">
+          <div className="mt-4 border border-dashed border-marigold/50 bg-ivory p-8 text-center rounded-xl">
             <Gift className="mx-auto size-8 text-muted-foreground" strokeWidth={1.25} aria-hidden />
             <p className="mt-3 font-medium">Your list is empty</p>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -153,10 +153,10 @@ export const EnquiryForm: React.FC<Props> = ({ whatsappNumber, phone, turnstileS
             </Link>
           </div>
         ) : (
-          <ul className="deckle mt-4 divide-y divide-gold/25">
+          <ul className="deckle mt-4 divide-y divide-marigold/25">
             {items.map((item) => (
               <li key={item.productId} className="flex items-center gap-3 p-3 sm:gap-4 sm:p-4">
-                <div className="relative size-16 shrink-0 overflow-hidden border border-gold/30 bg-muted">
+                <div className="relative size-16 shrink-0 overflow-hidden border border-marigold/30 bg-muted rounded-xl">
                   {item.imageUrl ? (
                     <Image src={item.imageUrl} alt="" fill sizes="64px" className="object-cover" />
                   ) : (
@@ -230,13 +230,13 @@ export const EnquiryForm: React.FC<Props> = ({ whatsappNumber, phone, turnstileS
       >
         <h2
           id="form-heading"
-          className="border-b border-gold/30 pb-3 text-3xl font-normal text-midnight"
+          className="border-b border-marigold/30 pb-3 text-3xl font-normal text-cocoa"
         >
           Your details
         </h2>
 
         {state.message && (
-          <p role="alert" className="border border-destructive/40 bg-destructive/10 p-3 text-sm">
+          <p role="alert" className="border border-destructive/40 bg-destructive/10 p-3 text-sm rounded-xl">
             {state.message}
           </p>
         )}

@@ -23,30 +23,30 @@
   }
 }
 
-/* Reusable heritage pieces */
+/* Reusable warm pieces */
 @layer components {
-  /* Card with a faint inner line, like a mounted print */
+  /* Soft rounded card with a warm shadow */
   .deckle {
     position: relative;
-    background: var(--color-alabaster);
-    border: 1px solid rgb(197 160 89 / 35%);
-    box-shadow: 0 4px 20px -2px rgb(10 23 51 / 4%);
+    background: var(--color-ivory);
+    border: 1px solid rgb(242 169 59 / 28%);
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 24px -10px rgb(200 69 44 / 18%);
   }
-  .deckle::before {
-    content: '';
-    position: absolute;
-    inset: 3px;
-    border: 1px solid rgb(197 160 89 / 18%);
-    pointer-events: none;
-  }
-  /* Small uppercase label (Cinzel). Never below 11px. */
+  /* Small uppercase label. Never below 12px. */
   .eyebrow {
     font-family: var(--font-label);
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.3em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-gold-text);
+    color: var(--color-marigold-text);
+  }
+  /* Gentle warm glow used behind heroes and banners */
+  .glow-warm {
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(242 169 59 / 22%), transparent 60%),
+      radial-gradient(40rem 26rem at -5% 105%, rgb(200 69 44 / 12%), transparent 60%);
   }
 }
 
@@ -81,17 +81,18 @@
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 86rem;
   --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-cormorant), Georgia, serif;
-  --font-label: var(--font-cinzel), Georgia, serif;
-  --color-midnight: #0a1733;
-  --color-cobalt: #173f94;
-  --color-gold: #c5a059;
-  --color-gold-text: #8a6a2b;
-  --color-gold-light: #efe3c3;
-  --color-sandstone: #f6f2e8;
-  --color-alabaster: #faf8f3;
-  --color-ink: #0e1726;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), Georgia, serif;
+  --font-label: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --color-cocoa: #4a2318;
+  --color-coral: #c8452c;
+  --color-blush: #fde3d6;
+  --color-marigold: #f2a93b;
+  --color-marigold-text: #8a4f00;
+  --color-marigold-light: #ffe7b8;
+  --color-cream: #fff6e8;
+  --color-ivory: #fffdf9;
+  --color-ink: #3b2a22;
 }
 
 @layer utilities {
@@ -133,34 +134,34 @@
   }
 }
 
-/* Heritage palette: sandstone/alabaster surfaces, royal cobalt as the brand colour, antique gold
-   for hairlines and ornaments (use --color-gold-text for gold *text*: #c5a059 is too light on ivory) */
+/* Warm palette: cream surfaces, coral as the brand colour, marigold for ornaments and hairlines
+   (use --color-marigold-text for marigold *text*: plain marigold is too light on cream) */
 :root {
-  --background: #f6f2e8;
-  --foreground: #0e1726;
-  --card: #faf8f3;
-  --card-foreground: #0e1726;
-  --popover: #faf8f3;
-  --popover-foreground: #0e1726;
-  --primary: #173f94;
-  --primary-foreground: #faf8f3;
-  --secondary: #efe7da;
-  --secondary-foreground: #0a1733;
-  --muted: #efe7da;
-  --muted-foreground: #4b5565;
-  --accent: #efe3c3;
-  --accent-foreground: #0a1733;
+  --background: #fff6e8;
+  --foreground: #3b2a22;
+  --card: #fffdf9;
+  --card-foreground: #3b2a22;
+  --popover: #fffdf9;
+  --popover-foreground: #3b2a22;
+  --primary: #c8452c;
+  --primary-foreground: #fffdf9;
+  --secondary: #fde9d3;
+  --secondary-foreground: #4a2318;
+  --muted: #fbe8d2;
+  --muted-foreground: #6b5446;
+  --accent: #ffe7b8;
+  --accent-foreground: #4a2318;
   --destructive: oklch(50% 0.2 27deg);
   --destructive-foreground: oklch(50% 0.2 27deg);
-  --border: rgb(197 160 89 / 38%);
-  --input: rgb(197 160 89 / 55%);
-  --ring: #173f94;
+  --border: rgb(214 140 60 / 32%);
+  --input: rgb(190 120 50 / 50%);
+  --ring: #c8452c;
   --chart-1: oklch(64.6% 0.222 41.116deg);
   --chart-2: oklch(60% 0.118 184.704deg);
   --chart-3: oklch(39.8% 0.07 227.392deg);
   --chart-4: oklch(82.8% 0.189 84.429deg);
   --chart-5: oklch(76.9% 0.188 70.08deg);
-  --radius: 0.125rem;
+  --radius: 0.75rem;
   --sidebar: oklch(98.5% 0 0deg);
   --sidebar-foreground: oklch(14.5% 0 0deg);
   --sidebar-primary: oklch(20.5% 0 0deg);
@@ -259,7 +260,10 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground min-h-[100vh] flex flex-col;
+    @apply bg-background text-foreground min-h-[100vh] flex flex-col overflow-x-clip;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
   }
 }
 

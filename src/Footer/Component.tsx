@@ -19,27 +19,27 @@ export async function Footer() {
   const whatsapp = whatsappHref(settings.whatsappNumber)
   const tel = telHref(settings.phone)
   const itemClasses =
-    'inline-flex items-center gap-2 text-sandstone/80 transition-colors hover:text-gold'
-  const linkClass = 'text-sandstone/80 transition-colors hover:text-gold'
-  const headClass = 'eyebrow mb-2 !text-gold !tracking-[0.22em]'
+    'inline-flex items-center gap-2 text-cream/80 transition-colors hover:text-marigold'
+  const linkClass = 'text-cream/80 transition-colors hover:text-marigold'
+  const headClass = 'eyebrow mb-2 !text-marigold !tracking-[0.1em]'
 
   return (
-    <footer className="mt-auto border-t border-gold/40 bg-midnight text-sandstone">
+    <footer className="mt-auto border-t border-marigold/40 bg-cocoa text-cream">
       <div className="container pt-20">
-        <div className="mb-16 grid items-center gap-8 border-b border-gold/25 pb-16 lg:grid-cols-12">
+        <div className="mb-16 grid items-center gap-8 border-b border-marigold/25 pb-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="eyebrow mb-2 !text-gold">Enquiries</p>
-            <h2 className="font-heading text-2xl font-normal text-gold-light sm:text-3xl">
+            <p className="eyebrow mb-2 !text-marigold">Enquiries</p>
+            <h2 className="font-heading text-2xl font-normal text-marigold-light sm:text-3xl">
               Planning gifts for a team or a celebration?
             </h2>
-            <p className="mt-1 text-xs font-light text-sandstone/70">
+            <p className="mt-1 text-xs font-normal text-cream/70">
               Shortlist what you like and send one enquiry. Our team replies with a quote.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             <Link
               href="/enquiry"
-              className={`${buttonVariants({ size: 'lg' })} border-gold bg-gold text-midnight hover:bg-gold-light`}
+              className={`${buttonVariants({ size: 'lg' })} border-marigold bg-marigold text-cocoa hover:bg-marigold-light`}
             >
               Start an enquiry
             </Link>
@@ -49,10 +49,10 @@ export async function Footer() {
       <div className="container grid gap-10 pb-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="flex max-w-sm flex-col gap-3">
           <Link href="/" aria-label={`${settings.siteName} home`}>
-            <Logo settings={settings} className="!text-gold-light" />
+            <Logo settings={settings} className="!text-marigold-light" />
           </Link>
           {settings.footerText && (
-            <p className="text-sm font-light leading-relaxed text-sandstone/70">
+            <p className="text-sm font-normal leading-relaxed text-cream/70">
               {settings.footerText}
             </p>
           )}
@@ -111,24 +111,24 @@ export async function Footer() {
             </a>
           )}
           {settings.address && (
-            <p className="inline-flex items-start gap-2 whitespace-pre-line text-sandstone/60">
+            <p className="inline-flex items-start gap-2 whitespace-pre-line text-cream/60">
               <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden /> {settings.address}
             </p>
           )}
           {!whatsapp && !tel && !settings.email && !settings.address && (
-            <p className="text-sandstone/60">
+            <p className="text-cream/60">
               Contact details are added under Site Settings in the admin.
             </p>
           )}
         </div>
       </div>
-      <div className="border-t border-gold/25">
-        <div className="container flex flex-wrap items-center justify-between gap-3 py-5 font-label text-[0.6875rem] tracking-wider text-sandstone/60">
+      <div className="border-t border-marigold/25">
+        <div className="container flex flex-wrap items-center justify-between gap-3 py-5 font-label text-[0.6875rem] tracking-wider text-cream/60">
           <p>
             © {new Date().getFullYear()} {settings.siteName}. Prices shown{' '}
             {settings.gstLabel || 'incl. GST'}.
           </p>
-          <CookieSettingsButton className="underline underline-offset-2 hover:text-sandstone focus-visible:outline-2 focus-visible:outline-ring" />
+          <CookieSettingsButton className="underline underline-offset-2 hover:text-cream focus-visible:outline-2 focus-visible:outline-ring" />
         </div>
       </div>
     </footer>

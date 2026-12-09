@@ -113,7 +113,7 @@ const Fields: React.FC<
           defaultValue={params.q}
           maxLength={100}
           placeholder="Name, code or keyword"
-          className="h-11 w-full border border-input bg-alabaster px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+          className="h-11 w-full border border-input bg-ivory px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring rounded-xl"
         />
       </div>
     )}
@@ -125,7 +125,7 @@ const Fields: React.FC<
         id="listing-sort"
         name="sort"
         defaultValue={params.sort ?? sorts[0]?.value}
-        className="h-11 w-full border border-input bg-alabaster px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+        className="h-11 w-full border border-input bg-ivory px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring rounded-xl"
       >
         {sorts.map((s) => (
           <option key={s.value} value={s.value}>

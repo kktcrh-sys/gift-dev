@@ -68,7 +68,7 @@ export const ListingView: React.FC<Props> = ({
       {crumbs && (
         <nav
           aria-label="Breadcrumb"
-          className="mb-5 font-label text-[0.6875rem] uppercase tracking-[0.14em] text-ink/70"
+          className="mb-5 font-label text-[0.6875rem] uppercase tracking-[0.06em] text-ink/70"
         >
           <ol className="flex flex-wrap items-center gap-1.5">
             {crumbs.map((c, i) => (
@@ -90,9 +90,9 @@ export const ListingView: React.FC<Props> = ({
       <ListingBanner banner={banner ?? null} />
       {header}
 
-      <header className="mb-10 max-w-3xl border-b border-gold/30 pb-6">
-        <h1 className="text-4xl font-normal tracking-tight text-midnight sm:text-5xl">{title}</h1>
-        {intro && <div className="mt-3 font-light text-ink/75">{intro}</div>}
+      <header className="mb-10 max-w-3xl border-b border-marigold/30 pb-6">
+        <h1 className="text-4xl font-normal tracking-tight text-cocoa sm:text-5xl">{title}</h1>
+        {intro && <div className="mt-3 font-normal text-ink/75">{intro}</div>}
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[16rem_1fr]">
@@ -154,7 +154,7 @@ export const ListingView: React.FC<Props> = ({
               ))}
             </ul>
           ) : (
-            <div className="border border-dashed border-gold/50 bg-alabaster p-8 text-center">
+            <div className="border border-dashed border-marigold/50 bg-ivory p-8 text-center rounded-xl">
               <p className="font-medium">
                 {filtered ? 'No gifts match these filters.' : 'No gifts here yet.'}
               </p>

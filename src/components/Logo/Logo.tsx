@@ -29,7 +29,7 @@ export const Logo = ({ className, priority, settings }: Props) => {
   return (
     <span
       className={clsx(
-        'font-heading text-2xl font-light uppercase leading-none tracking-[0.28em] text-midnight sm:text-3xl',
+        'font-heading text-2xl font-semibold leading-none tracking-tight text-cocoa sm:text-3xl',
         className,
       )}
     >

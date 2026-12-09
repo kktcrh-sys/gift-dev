@@ -47,11 +47,13 @@ export const AddToEnquiryButton: React.FC<Props> = ({ product, className }) => {
       }}
       className={cn(
         buttonVariants({ variant: 'outline', size: 'sm' }),
-        'w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground',
+        'h-auto min-h-9 w-full whitespace-normal px-2 py-2 text-center text-xs leading-tight sm:text-sm',
         className,
       )}
     >
-      <Plus className="size-4" aria-hidden /> Add to enquiry list
+      <Plus className="size-4" aria-hidden />
+      <span className="sm:hidden">Add to enquiry</span>
+      <span className="hidden sm:inline">Add to enquiry list</span>
     </button>
   )
 }

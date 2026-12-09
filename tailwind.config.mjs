@@ -7,7 +7,7 @@ const config = {
           css: [
             {
               '--tw-prose-body': 'var(--foreground)',
-              '--tw-prose-headings': 'var(--color-midnight)',
+              '--tw-prose-headings': 'var(--color-cocoa)',
               'h1, h2, h3, h4': {
                 fontFamily: 'var(--font-heading)',
               },

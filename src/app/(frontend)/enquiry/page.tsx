@@ -15,10 +15,10 @@ export default async function EnquiryPage() {
 
   return (
     <div className="container py-10 sm:py-14">
-      <h1 className="text-4xl font-normal tracking-tight text-midnight sm:text-5xl">
+      <h1 className="text-4xl font-normal tracking-tight text-cocoa sm:text-5xl">
         Send an enquiry
       </h1>
-      <p className="mt-3 max-w-2xl font-light text-ink/75">
+      <p className="mt-3 max-w-2xl font-normal text-ink/75">
         Check your list, add your details and send. There is no payment on this website: our team
         replies with a quote.
       </p>

@@ -19,9 +19,9 @@ type Props = {
 }
 
 const chipBase =
-  'border px-5 py-2.5 uppercase transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
-const chipOn = 'border-gold bg-primary font-medium text-gold-light'
-const chipOff = 'border-gold/40 bg-sandstone text-ink hover:text-primary'
+  'rounded-full border px-4 py-2 text-sm font-bold normal-case transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-5 sm:py-2.5'
+const chipOn = 'border-marigold bg-primary font-medium text-marigold-light'
+const chipOff = 'border-marigold/40 bg-cream text-ink hover:text-primary'
 
 /**
  * Category chips that filter the gift grid in place, without leaving the page. Without JS the
@@ -45,7 +45,7 @@ export const CategoryFilterGrid: React.FC<Props> = ({
       <div
         role="group"
         aria-label="Filter by category"
-        className="-mt-8 mb-16 flex flex-wrap items-center justify-center gap-2.5 font-label text-[0.6875rem] tracking-[0.16em]"
+        className="-mt-8 mb-16 flex flex-wrap items-center justify-center gap-2.5 font-label text-[0.6875rem] tracking-[0.06em]"
       >
         <button
           type="button"

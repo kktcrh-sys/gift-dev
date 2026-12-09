@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <div className="container py-28 text-center">
       <p className="eyebrow mb-3">Error 404</p>
-      <h1 className="text-4xl font-normal tracking-tight text-midnight sm:text-5xl">
+      <h1 className="text-4xl font-normal tracking-tight text-cocoa sm:text-5xl">
         This page could not be found.
       </h1>
       <Button asChild variant="default" className="mt-8">

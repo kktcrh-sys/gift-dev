@@ -74,19 +74,19 @@ const Heading: React.FC<{
           className={cn(
             'eyebrow mb-3 flex items-center gap-3',
             align === 'center' && 'justify-center',
-            dark && '!text-gold',
+            dark && '!text-marigold',
           )}
         >
-          <span aria-hidden className="h-px w-8 bg-gold" />
+          <span aria-hidden className="h-px w-8 bg-marigold" />
           {eyebrow}
-          {align === 'center' && <span aria-hidden className="h-px w-8 bg-gold" />}
+          {align === 'center' && <span aria-hidden className="h-px w-8 bg-marigold" />}
         </p>
       )}
       <h2
         id={id}
         className={cn(
           'text-3xl font-normal tracking-tight text-balance lg:text-5xl',
-          dark ? 'text-gold-light' : 'text-midnight',
+          dark ? 'text-marigold-light' : 'text-cocoa',
         )}
       >
         {title}
@@ -95,8 +95,8 @@ const Heading: React.FC<{
         <p
           className={cn(
             'mt-4 max-w-xl leading-relaxed',
-            italicIntro ? 'font-heading text-lg italic' : 'text-base font-light',
-            dark ? 'text-sandstone/75' : 'text-ink/75',
+            italicIntro ? 'font-heading text-lg italic' : 'text-base font-normal',
+            dark ? 'text-cream/75' : 'text-ink/75',
             align === 'center' && 'mx-auto',
           )}
         >
@@ -129,8 +129,8 @@ const Framed: React.FC<{
   labelSide?: 'left' | 'right'
   tag?: string
 }> = ({ image, priority, ratio = 'aspect-[4/5]', label, labelSide = 'left', tag }) => (
-  <div className="relative border border-gold/40 bg-white p-4 shadow-2xl sm:p-5">
-    <div className={cn('relative overflow-hidden border border-gold/20 bg-secondary', ratio)}>
+  <div className="relative border border-marigold/40 bg-white p-3 shadow-xl sm:p-4 rounded-3xl">
+    <div className={cn('relative overflow-hidden border border-marigold/20 bg-secondary rounded-2xl', ratio)}>
       {image ? (
         <Media
           resource={image}
@@ -144,27 +144,27 @@ const Framed: React.FC<{
           aria-hidden
           className="flex size-full items-center justify-center bg-linear-to-br from-secondary to-accent"
         >
-          <Gift className="size-16 text-gold-text/40" strokeWidth={0.75} />
+          <Gift className="size-16 text-marigold-text/40" strokeWidth={0.75} />
         </div>
       )}
     </div>
     {tag && (
-      <span className="absolute -right-3 -top-3 hidden border border-gold/60 bg-sandstone px-3 py-1 font-label text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-primary shadow sm:block">
+      <span className="absolute -right-3 -top-3 hidden border border-marigold/60 bg-cream px-3 py-1 font-label text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-primary shadow sm:block rounded-full">
         {tag}
       </span>
     )}
     {label && (
       <div
         className={cn(
-          'absolute -bottom-4 z-10 hidden items-center gap-3.5 border border-gold bg-midnight px-5 py-3.5 text-white shadow-xl sm:flex',
+          'absolute -bottom-4 z-10 hidden items-center gap-3.5 border border-marigold bg-cocoa px-5 py-3.5 text-white shadow-xl sm:flex rounded-2xl',
           labelSide === 'left' ? '-left-4' : '-right-4',
         )}
       >
-        <span aria-hidden className="text-sm text-gold">
+        <span aria-hidden className="text-sm text-marigold">
           ✦
         </span>
         <div>
-          <span className="block font-label text-[0.6875rem] uppercase tracking-[0.2em] text-gold-light">
+          <span className="block font-label text-[0.6875rem] uppercase tracking-[0.1em] text-marigold-light">
             {label.kicker}
           </span>
           <span className="block font-heading text-base">{label.text}</span>
@@ -185,19 +185,19 @@ const Hero: React.FC<Props> = ({ data, settings }) => {
   const whatsapp = whatsappHref(settings.whatsappNumber, 'Hi, I would like help choosing gifts.')
 
   return (
-    <section className="relative overflow-hidden border-b border-gold/25 bg-alabaster">
+    <section className="glow-warm relative overflow-hidden border-b border-marigold/25 bg-ivory">
       <div className="container grid items-center gap-12 py-14 lg:grid-cols-12 lg:gap-16 lg:py-24">
         <div className="flex max-w-2xl flex-col justify-center lg:col-span-6">
           <p className="eyebrow mb-5 flex items-center gap-3">
-            <span aria-hidden className="h-px w-8 bg-gold" /> Wedding &amp; corporate gifting
+            <span aria-hidden className="h-px w-8 bg-marigold" /> Wedding &amp; corporate gifting
           </p>
-          <h1 className="mb-6 text-4xl font-light leading-[1.04] tracking-tight text-midnight sm:text-6xl lg:text-[66px]">
+          <h1 className="mb-6 text-4xl font-normal leading-[1.04] tracking-tight text-cocoa sm:text-6xl lg:text-[66px]">
             <Headline text={banner?.headline || 'The right gift for every occasion.'} />
           </h1>
           <p className="mb-6 font-heading text-xl font-normal italic leading-relaxed text-ink/80 sm:text-2xl">
             Thoughtful gifts for teams, clients and celebrations.
           </p>
-          <p className="mb-10 max-w-lg text-sm font-light leading-relaxed text-ink/75">
+          <p className="mb-10 max-w-lg text-sm font-normal leading-relaxed text-ink/75">
             Browse the catalogue, shortlist what you like and send one enquiry. No payment online:
             our team replies with a quote.
           </p>
@@ -206,7 +206,7 @@ const Hero: React.FC<Props> = ({ data, settings }) => {
               <CMSLink {...banner.link} appearance="default" size="lg" className={heroButton} />
             ) : (
               <a href="#categories" className={heroButton}>
-                Browse gifts <span className="text-gold-light">✦</span>
+                Browse gifts <span className="text-marigold-light">✦</span>
               </a>
             )}
             {whatsapp ? (
@@ -224,10 +224,10 @@ const Hero: React.FC<Props> = ({ data, settings }) => {
               </Link>
             )}
           </div>
-          <p className="flex items-center gap-4 border-t border-gold/25 pt-6 font-label text-xs uppercase tracking-[0.16em] text-ink/70">
+          <p className="flex items-center gap-4 border-t border-marigold/25 pt-6 font-label text-xs uppercase tracking-[0.06em] text-ink/70">
             <span
               aria-hidden
-              className="size-2 shrink-0 rounded-full border border-gold bg-gold/60"
+              className="size-2 shrink-0 rounded-full border border-marigold bg-marigold/60"
             />
             Bulk pricing · Personalisation · Quote by enquiry
           </p>
@@ -271,15 +271,15 @@ const Occasions: React.FC<Props> = ({ data }) => {
     <section
       id="occasions"
       aria-labelledby="occasions-heading"
-      className="scroll-mt-20 border-b border-gold/20 bg-sandstone py-24"
+      className="scroll-mt-20 border-b border-marigold/20 bg-cream py-24"
     >
       <div className="container">
-        <div className="mb-16 flex flex-col justify-between border-b border-gold/30 pb-6 md:flex-row md:items-end">
+        <div className="mb-16 flex flex-col justify-between border-b border-marigold/30 pb-6 md:flex-row md:items-end">
           <div>
             <p className="eyebrow mb-2">Shop by occasion</p>
             <h2
               id="occasions-heading"
-              className="text-3xl font-normal tracking-tight text-midnight lg:text-5xl"
+              className="text-3xl font-normal tracking-tight text-cocoa lg:text-5xl"
             >
               Gifts for every milestone
             </h2>
@@ -293,10 +293,10 @@ const Occasions: React.FC<Props> = ({ data }) => {
             <li key={item.name}>
               <Link
                 href={item.href}
-                className="deckle group flex h-full flex-col justify-between transition-colors duration-300 hover:border-gold focus-visible:outline-2 focus-visible:outline-ring"
+                className="deckle group flex h-full flex-col justify-between overflow-hidden transition-colors duration-300 hover:border-marigold focus-visible:outline-2 focus-visible:outline-ring"
               >
                 <span>
-                  <span className="relative block aspect-[4/3] overflow-hidden border-b border-gold/20 bg-ink/5">
+                  <span className="relative block aspect-[4/3] overflow-hidden border-b border-marigold/20 bg-ink/5">
                     {item.image ? (
                       <Media
                         resource={item.image}
@@ -309,52 +309,60 @@ const Occasions: React.FC<Props> = ({ data }) => {
                         aria-hidden
                         className="flex size-full items-center justify-center bg-linear-to-br from-secondary to-accent"
                       >
-                        <Gift className="size-10 text-gold-text/40" strokeWidth={1} />
+                        <Gift className="size-10 text-marigold-text/40" strokeWidth={1} />
                       </span>
                     )}
-                    <span className="absolute left-3 top-3 border border-gold/40 bg-midnight/90 px-2.5 py-1 font-label text-[0.6875rem] uppercase tracking-widest text-gold-light">
+                    <span className="absolute left-3 top-3 border border-marigold/40 bg-cocoa/90 px-2.5 py-1 font-label text-[0.6875rem] uppercase tracking-wider text-marigold-light rounded-full">
                       Occasion
                     </span>
                   </span>
                   <span className="block p-6">
-                    <span className="mb-1 block font-heading text-sm font-semibold tracking-wider text-gold-text">
+                    <span className="mb-1 block font-heading text-sm font-semibold tracking-wider text-marigold-text">
                       {ROMAN[i]}.
                     </span>
-                    <span className="mb-2 block font-heading text-2xl text-midnight transition-colors duration-300 group-hover:text-primary">
+                    <span className="mb-2 block font-heading text-2xl text-cocoa transition-colors duration-300 group-hover:text-primary">
                       {item.name}
                     </span>
-                    <span className="block text-xs font-light leading-relaxed text-ink/75">
+                    <span className="block text-xs font-normal leading-relaxed text-ink/75">
                       Browse gifts for {item.name.toLowerCase()}.
                     </span>
                   </span>
                 </span>
-                <span className="inline-flex items-center p-6 pt-0 font-label text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-primary transition-colors duration-300 group-hover:text-gold-text">
+                <span className="inline-flex items-center p-6 pt-0 font-label text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-primary transition-colors duration-300 group-hover:text-marigold-text">
                   Explore <ArrowRight className="ml-2 size-3.5" aria-hidden />
                 </span>
               </Link>
             </li>
           ))}
         </ul>
-        <div className="mt-12 flex flex-wrap items-center gap-2">
-          <span className="eyebrow mr-2">For</span>
-          {demoRecipients.map((name) => (
-            <Link
-              key={name}
-              href={searchHref(name)}
-              className="inline-flex h-9 items-center border border-gold/40 bg-alabaster px-4 font-label text-xs uppercase tracking-wider hover:border-primary hover:text-primary"
-            >
-              {name}
-            </Link>
-          ))}
-          <span className="eyebrow ml-4 mr-2">Budget</span>
-          {demoBudgets.map((name) => (
-            <span
-              key={name}
-              className="inline-flex h-9 items-center border border-gold/40 bg-alabaster px-4 font-label text-xs uppercase tracking-wider"
-            >
-              {name}
-            </span>
-          ))}
+        <div className="mt-10 grid gap-6 sm:mt-12 md:grid-cols-2">
+          <div>
+            <p className="eyebrow mb-3">Gifts for</p>
+            <div className="flex flex-wrap gap-2">
+              {demoRecipients.map((name) => (
+                <Link
+                  key={name}
+                  href={searchHref(name)}
+                  className="inline-flex h-10 items-center rounded-full border border-marigold/50 bg-ivory px-4 font-label text-sm font-bold text-ink transition-colors hover:border-primary hover:bg-primary hover:text-ivory"
+                >
+                  {name}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="eyebrow mb-3">Budget</p>
+            <div className="flex flex-wrap gap-2">
+              {demoBudgets.map((name) => (
+                <span
+                  key={name}
+                  className="inline-flex h-10 items-center rounded-full bg-blush px-4 font-label text-sm font-bold text-cocoa"
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -368,7 +376,7 @@ const Categories: React.FC<Props> = ({ data }) => {
     <section
       id="categories"
       aria-labelledby="categories-heading"
-      className="scroll-mt-20 bg-alabaster py-24"
+      className="scroll-mt-20 bg-ivory py-24"
     >
       <div className="container">
         <Heading
@@ -377,12 +385,12 @@ const Categories: React.FC<Props> = ({ data }) => {
           id="categories-heading"
           align="center"
         />
-        <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {items.map((category, i) => {
             const isReal = 'slug' in category
             const image = isReal && isMedia(category.image) ? category.image : null
             const tile = (
-              <span className="deckle relative block aspect-[4/3] overflow-hidden">
+              <span className="deckle relative block aspect-[16/10] overflow-hidden sm:aspect-[4/3]">
                 {image ? (
                   <Media
                     resource={image}
@@ -395,16 +403,16 @@ const Categories: React.FC<Props> = ({ data }) => {
                     aria-hidden
                     className="flex size-full items-center justify-center bg-linear-to-br from-secondary to-accent"
                   >
-                    <Gift className="size-10 text-gold-text/40" strokeWidth={0.75} />
+                    <Gift className="size-10 text-marigold-text/40" strokeWidth={0.75} />
                   </span>
                 )}
                 <span
                   aria-hidden
-                  className="absolute inset-0 bg-linear-to-t from-midnight/80 via-midnight/10 to-transparent"
+                  className="absolute inset-0 bg-linear-to-t from-cocoa/80 via-cocoa/10 to-transparent"
                 />
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white">
                   <span>
-                    <span className="block font-label text-[0.6875rem] uppercase tracking-[0.2em] text-gold">
+                    <span className="block font-label text-[0.6875rem] uppercase tracking-[0.1em] text-marigold">
                       {ROMAN[i]}
                     </span>
                     <span className="block font-heading text-2xl leading-tight sm:text-3xl">
@@ -412,7 +420,7 @@ const Categories: React.FC<Props> = ({ data }) => {
                     </span>
                   </span>
                   <ArrowRight
-                    className="mb-1 size-5 text-gold transition-transform group-hover:translate-x-1"
+                    className="mb-1 size-5 text-marigold transition-transform group-hover:translate-x-1"
                     aria-hidden
                   />
                 </span>
@@ -447,7 +455,7 @@ const Collections: React.FC<Props> = ({ data, settings }) => {
       <section
         id="collections"
         aria-labelledby="demo-collection"
-        className="scroll-mt-20 border-y border-gold/25 bg-sandstone py-24"
+        className="scroll-mt-20 border-y border-marigold/25 bg-cream py-24"
       >
         <div className="container">
           <Heading
@@ -477,8 +485,8 @@ const Collections: React.FC<Props> = ({ data, settings }) => {
           aria-labelledby={`collection-${collection.id}`}
           data-list-name={`home_collection_${collection.slug ?? collection.id}`}
           className={cn(
-            'scroll-mt-20 border-y border-gold/25 py-24',
-            index % 2 === 0 ? 'bg-sandstone' : 'bg-alabaster',
+            'scroll-mt-20 border-y border-marigold/25 py-24',
+            index % 2 === 0 ? 'bg-cream' : 'bg-ivory',
           )}
         >
           <div className="container">
@@ -537,7 +545,7 @@ const NewArrivals: React.FC<Props> = ({ data, settings }) => {
       id="new-arrivals"
       aria-labelledby="new-arrivals-heading"
       data-list-name="home_new_arrivals"
-      className="scroll-mt-20 border-b border-gold/30 bg-alabaster py-24"
+      className="scroll-mt-20 border-b border-marigold/30 bg-ivory py-24"
     >
       <div className="container">
         <Heading
@@ -573,7 +581,7 @@ const Ritual: React.FC<Props> = ({ data }) => {
   return (
     <section
       aria-labelledby="ritual-heading"
-      className="border-b border-gold/25 bg-sandstone py-24"
+      className="border-b border-marigold/25 bg-cream py-24"
     >
       <div className="container">
         <Heading
@@ -598,7 +606,7 @@ const Ritual: React.FC<Props> = ({ data }) => {
                 aria-hidden
                 className="flex size-full items-center justify-center bg-linear-to-br from-secondary to-accent"
               >
-                <Gift className="size-16 text-gold-text/40" strokeWidth={0.75} />
+                <Gift className="size-16 text-marigold-text/40" strokeWidth={0.75} />
               </div>
             )}
           </div>
@@ -614,7 +622,7 @@ const HowItWorks: React.FC = () => (
   <section
     id="how-it-works"
     aria-labelledby="how-heading"
-    className="scroll-mt-20 bg-midnight py-24"
+    className="scroll-mt-20 bg-cocoa py-24"
   >
     <div className="container">
       <Heading
@@ -624,20 +632,20 @@ const HowItWorks: React.FC = () => (
         align="center"
         dark
       />
-      <ol className="grid gap-px border border-gold/30 bg-gold/30 md:grid-cols-3">
+      <ol className="grid gap-px border border-marigold/30 bg-marigold/30 md:grid-cols-3 overflow-hidden rounded-2xl">
         {howItWorks.map((step, i) => {
           const Icon = stepIcons[i]
           return (
-            <li key={step.title} className="bg-midnight p-8 lg:p-10">
+            <li key={step.title} className="bg-cocoa p-8 lg:p-10">
               <div className="mb-6 flex items-center justify-between">
-                <span className="font-heading text-5xl font-light text-gold">{ROMAN[i]}.</span>
-                <Icon className="size-6 text-gold" strokeWidth={1.25} aria-hidden />
+                <span className="font-heading text-5xl font-normal text-marigold">{ROMAN[i]}.</span>
+                <Icon className="size-6 text-marigold" strokeWidth={1.25} aria-hidden />
               </div>
-              <h3 className="font-heading text-3xl text-gold-light">
+              <h3 className="font-heading text-3xl text-marigold-light">
                 <span className="sr-only">Step {i + 1}: </span>
                 {step.title}
               </h3>
-              <p className="mt-3 text-sm font-light leading-relaxed text-sandstone/75">
+              <p className="mt-3 text-sm font-normal leading-relaxed text-cream/75">
                 {step.body}
               </p>
             </li>
@@ -661,7 +669,7 @@ const Bespoke: React.FC<Props> = ({ data, settings }) => {
   return (
     <section
       aria-labelledby="bespoke-heading"
-      className="border-b border-gold/25 bg-sandstone py-24"
+      className="border-b border-marigold/25 bg-cream py-24"
     >
       <div className="container grid items-center gap-14 lg:grid-cols-12">
         <div className="lg:col-span-6">
@@ -676,7 +684,7 @@ const Bespoke: React.FC<Props> = ({ data, settings }) => {
           <p className="eyebrow mb-2">Corporate &amp; bulk gifting</p>
           <h2
             id="bespoke-heading"
-            className="mb-5 text-3xl font-normal tracking-tight text-midnight lg:text-5xl"
+            className="mb-5 text-3xl font-normal tracking-tight text-cocoa lg:text-5xl"
           >
             Gifting for teams, clients and weddings.
           </h2>
@@ -684,14 +692,14 @@ const Bespoke: React.FC<Props> = ({ data, settings }) => {
             Tell us the quantity, the occasion and your budget. We will come back with options and a
             quote.
           </p>
-          <ul className="mb-10 space-y-4 text-sm font-light text-ink/85">
+          <ul className="mb-10 space-y-4 text-sm font-normal text-ink/85">
             {bespokePoints.map((point) => (
               <li key={point.lead} className="flex items-start gap-3">
-                <span aria-hidden className="mt-0.5 shrink-0 text-sm text-gold-text">
+                <span aria-hidden className="mt-0.5 shrink-0 text-sm text-marigold-text">
                   ✦
                 </span>
                 <span>
-                  <strong className="font-medium text-midnight">{point.lead}</strong> {point.text}
+                  <strong className="font-medium text-cocoa">{point.lead}</strong> {point.text}
                 </span>
               </li>
             ))}
@@ -718,7 +726,7 @@ const Bespoke: React.FC<Props> = ({ data, settings }) => {
 }
 
 const Origins: React.FC = () => (
-  <section aria-labelledby="origins-heading" className="border-b border-gold/25 bg-alabaster py-24">
+  <section aria-labelledby="origins-heading" className="border-b border-marigold/25 bg-ivory py-24">
     <div className="container">
       <Heading
         eyebrow="Craft & care"
@@ -732,13 +740,13 @@ const Origins: React.FC = () => (
         {originsPillars.map((pillar) => (
           <li key={pillar.title} className="deckle flex flex-col justify-between p-8">
             <div>
-              <span className="mb-3 block font-label text-xs uppercase tracking-[0.28em] text-gold-text">
+              <span className="mb-3 block font-label text-xs uppercase tracking-[0.1em] text-marigold-text">
                 {pillar.label}
               </span>
-              <h3 className="mb-3 font-heading text-2xl text-midnight">{pillar.title}</h3>
-              <p className="text-xs font-light leading-relaxed text-ink/75">{pillar.body}</p>
+              <h3 className="mb-3 font-heading text-2xl text-cocoa">{pillar.title}</h3>
+              <p className="text-xs font-normal leading-relaxed text-ink/75">{pillar.body}</p>
             </div>
-            <p className="mt-6 border-t border-gold/20 pt-4 font-label text-[0.6875rem] uppercase tracking-wider text-primary">
+            <p className="mt-6 border-t border-marigold/20 pt-4 font-label text-[0.6875rem] uppercase tracking-wider text-primary">
               {pillar.foot}
             </p>
           </li>
@@ -754,15 +762,15 @@ const ContactBand: React.FC<Props> = ({ settings }) => {
   if (!whatsapp && !tel) return null
   return (
     <section aria-labelledby="help-heading" className="container py-24">
-      <div className="flex flex-col items-start justify-between gap-6 border border-gold/60 bg-midnight px-6 py-10 text-sandstone sm:flex-row sm:items-center sm:px-12">
+      <div className="flex flex-col items-start justify-between gap-6 border border-marigold/60 bg-cocoa px-6 py-10 text-cream sm:flex-row sm:items-center sm:px-12 rounded-3xl">
         <div>
           <h2
             id="help-heading"
-            className="font-heading text-3xl font-normal tracking-tight text-gold-light"
+            className="font-heading text-3xl font-normal tracking-tight text-marigold-light"
           >
             Not sure what to pick?
           </h2>
-          <p className="mt-1 font-light text-sandstone/80">
+          <p className="mt-1 font-normal text-cream/80">
             Tell us the occasion and budget, and we will suggest options.
           </p>
         </div>
@@ -772,7 +780,7 @@ const ContactBand: React.FC<Props> = ({ settings }) => {
               href={whatsapp}
               className={cn(
                 buttonVariants({ size: 'lg' }),
-                'border-gold bg-gold text-midnight hover:bg-gold-light',
+                'border-marigold bg-marigold text-cocoa hover:bg-marigold-light',
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -785,7 +793,7 @@ const ContactBand: React.FC<Props> = ({ settings }) => {
               href={tel}
               className={cn(
                 buttonVariants({ variant: 'outline', size: 'lg' }),
-                'border-sandstone/50 text-sandstone hover:border-gold hover:text-gold',
+                'border-cream/50 text-cream hover:border-marigold hover:text-marigold',
               )}
             >
               <Phone className="size-4" /> Call us
@@ -807,7 +815,7 @@ export const Home: React.FC<Props> = (props) => {
       {usingSampleContent && (
         <p
           role="note"
-          className="border-b border-gold/40 bg-accent px-4 py-2 text-center text-sm text-midnight"
+          className="border-b border-marigold/40 bg-accent px-4 py-2 text-center text-sm text-cocoa"
         >
           Preview shell: the categories and products below are samples. Add real ones in the admin
           and they replace these.
@@ -822,7 +830,7 @@ export const Home: React.FC<Props> = (props) => {
       <HowItWorks />
       <Bespoke {...props} />
       <Origins />
-      <div className="bg-alabaster py-24">
+      <div className="bg-ivory py-24">
         <FAQBlock
           blockType="faq"
           heading="Common questions"

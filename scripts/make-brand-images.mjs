@@ -1,4 +1,4 @@
-// Builds the favicon and app icons (gold "TH" monogram on midnight) from the brand colours.
+// Builds the favicon and app icons (cream "TH" monogram on coral) from the brand colours.
 // Run: node scripts/make-brand-images.mjs. Replace them with the client's real logo when it arrives.
 // The link-preview image (public/og-image.jpg) is a screenshot of the home page: scripts/og-screenshot.mjs
 import { writeFile } from 'node:fs/promises'
@@ -7,17 +7,18 @@ import sharp from 'sharp'
 const BRAND = 'TISHYA HOUSE'
 const MONOGRAM = 'TH'
 
-const midnight = '#0a1733'
-const gold = '#c5a059'
-// System serifs close to the site's Cormorant/Cinzel; SVG renderers can't load web fonts
-const serif = "Didot, 'Bodoni 72', Baskerville, Georgia, serif"
+const coral = '#c8452c'
+const marigold = '#f2a93b'
+const cream = '#fff6e8'
+// System serif close to the site's Fraunces; SVG renderers can't load web fonts
+const serif = "Fraunces, Georgia, 'Times New Roman', serif"
 
 const iconSvg = (size) => {
   const inset = size * 0.07
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-  <rect width="${size}" height="${size}" rx="${size * 0.18}" fill="${midnight}"/>
-  ${size >= 64 ? `<rect x="${inset}" y="${inset}" width="${size - inset * 2}" height="${size - inset * 2}" rx="${size * 0.12}" fill="none" stroke="${gold}" stroke-width="${size * 0.015}"/>` : ''}
-  <text x="50%" y="50%" dy="0.35em" text-anchor="middle" font-family="${serif}" font-size="${size * 0.5}" fill="${gold}" letter-spacing="${size * -0.01}">${MONOGRAM}</text>
+  <rect width="${size}" height="${size}" rx="${size * 0.18}" fill="${coral}"/>
+  ${size >= 64 ? `<rect x="${inset}" y="${inset}" width="${size - inset * 2}" height="${size - inset * 2}" rx="${size * 0.12}" fill="none" stroke="${marigold}" stroke-width="${size * 0.015}"/>` : ''}
+  <text x="50%" y="50%" dy="0.35em" text-anchor="middle" font-family="${serif}" font-size="${size * 0.5}" fill="${cream}" letter-spacing="${size * -0.01}">${MONOGRAM}</text>
 </svg>`
 }
 

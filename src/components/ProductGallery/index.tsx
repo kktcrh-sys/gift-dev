@@ -38,8 +38,8 @@ export const ProductGallery: React.FC<{ images: MediaDoc[] }> = ({ images }) => 
                 aria-label={`Show photo ${i + 1} of ${images.length}`}
                 aria-current={i === active}
                 className={cn(
-                  'relative block aspect-square w-full overflow-hidden border bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-                  i === active ? 'border-primary' : 'border-gold/40 hover:border-primary',
+                  'relative block aspect-square w-full overflow-hidden border bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-xl',
+                  i === active ? 'border-primary' : 'border-marigold/40 hover:border-primary',
                 )}
               >
                 <Media resource={image} fill size="12vw" imgClassName="object-cover" />

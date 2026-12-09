@@ -17,7 +17,7 @@ const fallbackLinks = [
 ]
 
 const linkClasses =
-  'border-b border-transparent px-1 py-2 font-label text-[0.6875rem] font-medium uppercase tracking-[0.24em] text-ink/80 transition-colors hover:border-gold hover:text-primary focus-visible:outline-2 focus-visible:outline-ring'
+  'border-b-2 border-transparent px-1 py-2 font-label text-sm font-bold text-ink/85 transition-colors hover:border-marigold hover:text-primary focus-visible:outline-2 focus-visible:outline-ring'
 
 const iconButton =
   'inline-flex h-10 items-center justify-center gap-2 px-2 text-ink/80 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring'
@@ -45,8 +45,8 @@ export async function Header() {
   return (
     <>
       <AnnouncementBar whatsappNumber={settings.whatsappNumber} />
-      <header className="sticky top-0 z-30 border-b border-gold/30 bg-alabaster/95 backdrop-blur supports-[backdrop-filter]:bg-alabaster/85">
-        <div className="container grid h-20 grid-cols-[1fr_auto_1fr] items-center gap-4 lg:h-24">
+      <header className="sticky top-0 z-30 border-b border-marigold/30 bg-ivory/95 backdrop-blur supports-[backdrop-filter]:bg-ivory/85">
+        <div className="container grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-2 sm:h-20 sm:gap-4 lg:h-24">
           <div className="flex items-center">
             <nav aria-label="Main" className="hidden items-center gap-6 md:flex lg:gap-10">
               {links}
@@ -61,7 +61,7 @@ export async function Header() {
               </summary>
               <nav
                 aria-label="Mobile"
-                className="absolute left-0 top-12 flex w-60 flex-col gap-1 border border-gold/40 bg-alabaster p-4 shadow-xl"
+                className="absolute left-0 top-12 flex w-60 flex-col gap-1 border border-marigold/40 bg-ivory p-4 shadow-xl rounded-2xl"
               >
                 {links}
               </nav>
@@ -74,7 +74,7 @@ export async function Header() {
             className="group flex flex-col items-center text-center"
           >
             <Logo priority settings={settings} />
-            <span className="mt-1.5 font-label text-[0.6875rem] uppercase tracking-[0.3em] text-gold-text">
+            <span className="mt-1 hidden font-label text-xs font-semibold tracking-wide text-marigold-text sm:block">
               Wedding &amp; corporate gifting
             </span>
           </Link>

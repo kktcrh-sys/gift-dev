@@ -12,7 +12,7 @@ const subscribe = (listener: () => void) => {
 }
 
 const button =
-  'inline-flex h-9 items-center justify-center border px-4 font-label text-[0.6875rem] font-semibold uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+  'inline-flex h-9 items-center justify-center border px-4 font-label text-[0.6875rem] font-semibold uppercase tracking-[0.06em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-full'
 
 /**
  * Slim Accept/Decline bar for Google Analytics cookies. Shown until the visitor chooses; the
@@ -41,10 +41,10 @@ export const ConsentBanner: React.FC = () => {
     <div
       role="region"
       aria-label="Cookie choice"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-gold/50 bg-midnight text-alabaster shadow-2xl"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-marigold/50 bg-cocoa text-ivory shadow-2xl"
     >
       <div className="container flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm font-light leading-relaxed">
+        <p className="text-sm font-normal leading-relaxed">
           We use Google Analytics cookies to see which gifts people like, so we can improve the
           catalogue. No personal details are shared.
         </p>
@@ -52,14 +52,14 @@ export const ConsentBanner: React.FC = () => {
           <button
             type="button"
             onClick={() => choose('denied')}
-            className={`${button} border-gold/50 text-gold-light hover:bg-white/10`}
+            className={`${button} border-marigold/50 text-marigold-light hover:bg-white/10`}
           >
             Decline
           </button>
           <button
             type="button"
             onClick={() => choose('granted')}
-            className={`${button} border-gold bg-gold text-midnight hover:bg-gold-light`}
+            className={`${button} border-marigold bg-marigold text-cocoa hover:bg-marigold-light`}
           >
             Accept
           </button>

@@ -164,7 +164,7 @@ export default async function ProductPage({ params }: Args) {
 
       <nav
         aria-label="Breadcrumb"
-        className="mb-6 font-label text-[0.6875rem] uppercase tracking-[0.14em] text-ink/70"
+        className="mb-6 font-label text-[0.6875rem] uppercase tracking-[0.06em] text-ink/70"
       >
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
@@ -196,7 +196,7 @@ export default async function ProductPage({ params }: Args) {
         <div className="space-y-6">
           <header>
             <p className="eyebrow mb-2">Code {product.sku}</p>
-            <h1 className="text-4xl font-normal tracking-tight text-midnight sm:text-5xl">
+            <h1 className="text-4xl font-normal tracking-tight text-cocoa sm:text-5xl">
               {product.name}
             </h1>
           </header>
@@ -205,11 +205,11 @@ export default async function ProductPage({ params }: Args) {
             priceMode={product.priceMode}
             price={product.price}
             gstLabel={settings.gstLabel}
-            className="border-y border-gold/30 py-4 text-2xl"
+            className="border-y border-marigold/30 py-4 text-2xl"
           />
 
           {product.shortDescription && (
-            <p className="font-light leading-relaxed text-ink/80">{product.shortDescription}</p>
+            <p className="font-normal leading-relaxed text-ink/80">{product.shortDescription}</p>
           )}
 
           <dl className="grid grid-cols-2 gap-4 text-sm">
@@ -233,7 +233,7 @@ export default async function ProductPage({ params }: Args) {
               <table className="w-full text-sm">
                 <caption className="sr-only">Price per unit by quantity, in rupees</caption>
                 <thead>
-                  <tr className="border-b border-gold/40 text-left text-ink/65">
+                  <tr className="border-b border-marigold/40 text-left text-ink/65">
                     <th scope="col" className="py-1.5 font-normal">
                       Quantity
                     </th>
@@ -244,7 +244,7 @@ export default async function ProductPage({ params }: Args) {
                 </thead>
                 <tbody>
                   {tiers.map((tier) => (
-                    <tr key={tier.id ?? tier.minQty} className="border-b border-gold/20">
+                    <tr key={tier.id ?? tier.minQty} className="border-b border-marigold/20">
                       <td className="py-1.5">{tier.minQty}+</td>
                       <td className="py-1.5 text-right font-medium">
                         ₹{rupees.format(tier.pricePerUnit)}{' '}
@@ -286,7 +286,7 @@ export default async function ProductPage({ params }: Args) {
                 moq: product.moq,
               }}
             />
-            <p className="text-xs font-light text-ink/70">
+            <p className="text-xs font-normal text-ink/70">
               No payment online. Add gifts to your list and send one enquiry, and we&apos;ll reply
               with a quote.
             </p>
@@ -310,7 +310,7 @@ export default async function ProductPage({ params }: Args) {
                 <li key={tag.id}>
                   <Link
                     href={`/search?${tag.type}=${encodeURIComponent(tag.slug ?? '')}`}
-                    className="inline-flex h-8 items-center border border-gold/40 px-3 font-label text-[0.6875rem] uppercase tracking-wider hover:border-primary hover:text-primary"
+                    className="inline-flex h-8 items-center border border-marigold/40 px-3 font-label text-[0.6875rem] uppercase tracking-wider hover:border-primary hover:text-primary rounded-full"
                   >
                     {tag.name}
                   </Link>
@@ -325,7 +325,7 @@ export default async function ProductPage({ params }: Args) {
         <section className="mt-12 max-w-3xl" aria-labelledby="about-heading">
           <h2
             id="about-heading"
-            className="mb-4 border-b border-gold/30 pb-3 text-3xl font-normal text-midnight"
+            className="mb-4 border-b border-marigold/30 pb-3 text-3xl font-normal text-cocoa"
           >
             About this gift
           </h2>
@@ -337,7 +337,7 @@ export default async function ProductPage({ params }: Args) {
         <section className="mt-16" aria-labelledby="related-heading" data-list-name="related">
           <h2
             id="related-heading"
-            className="mb-8 border-b border-gold/30 pb-4 text-3xl font-normal tracking-tight text-midnight sm:text-4xl"
+            className="mb-8 border-b border-marigold/30 pb-4 text-3xl font-normal tracking-tight text-cocoa sm:text-4xl"
           >
             You may also like
           </h2>

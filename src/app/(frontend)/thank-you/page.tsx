@@ -26,11 +26,11 @@ export default async function ThankYouPage() {
       <ClearEnquiryList />
       <TrackLead />
       <div className="mx-auto max-w-xl text-center">
-        <CheckCircle2 className="mx-auto size-12 text-gold-text" strokeWidth={1} aria-hidden />
-        <h1 className="mt-5 text-4xl font-normal tracking-tight text-midnight sm:text-5xl">
+        <CheckCircle2 className="mx-auto size-12 text-marigold-text" strokeWidth={1} aria-hidden />
+        <h1 className="mt-5 text-4xl font-normal tracking-tight text-cocoa sm:text-5xl">
           Thank you, we have your enquiry
         </h1>
-        <p className="mt-3 font-light text-ink/75">
+        <p className="mt-3 font-normal text-ink/75">
           Our team will look through it and reply with a quote. Your gift list has been cleared,
           ready for next time.
         </p>

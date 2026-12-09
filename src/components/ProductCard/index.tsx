@@ -25,7 +25,7 @@ const Placeholder: React.FC = () => (
     aria-hidden
     className="flex h-full w-full items-center justify-center bg-linear-to-br from-secondary to-accent"
   >
-    <Gift className="size-10 text-gold-text/50" strokeWidth={1} />
+    <Gift className="size-10 text-marigold-text/50" strokeWidth={1} />
   </div>
 )
 
@@ -39,7 +39,7 @@ export const ProductCard: React.FC<Props> = ({ product, demo, gstLabel }) => {
 
   const body = (
     <>
-      <div className="relative mb-4 aspect-square overflow-hidden border border-gold/30 bg-muted">
+      <div className="relative mb-4 aspect-square overflow-hidden border border-marigold/30 bg-muted rounded-xl">
         {hasImage ? (
           <Media
             resource={image}
@@ -51,31 +51,31 @@ export const ProductCard: React.FC<Props> = ({ product, demo, gstLabel }) => {
           <Placeholder />
         )}
         {moq ? (
-          <span className="absolute left-3 top-3 border border-gold/50 bg-midnight px-2.5 py-1 font-label text-[0.6875rem] font-semibold uppercase tracking-widest text-gold-light">
+          <span className="absolute left-3 top-3 border border-marigold/50 bg-cocoa px-2.5 py-1 font-label text-[0.6875rem] font-semibold uppercase tracking-wider text-marigold-light rounded-full">
             Min. order {moq}
           </span>
         ) : null}
         {demo && (
-          <span className="absolute bottom-3 right-3 border border-gold/40 bg-alabaster/95 px-2 py-0.5 font-label text-[11px] uppercase tracking-wider text-gold-text">
+          <span className="absolute bottom-3 right-3 border border-marigold/40 bg-ivory/95 px-2 py-0.5 font-label text-[11px] uppercase tracking-wider text-marigold-text rounded-full">
             Sample
           </span>
         )}
       </div>
       <div className="flex flex-1 flex-col gap-1.5">
         {product?.sku && (
-          <p className="font-label text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-gold-text">
+          <p className="font-label text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-marigold-text">
             {product.sku}
           </p>
         )}
-        <h3 className="font-heading text-lg font-medium leading-snug text-midnight transition-colors group-hover:text-primary sm:text-xl">
+        <h3 className="font-heading text-lg font-medium leading-snug text-cocoa transition-colors group-hover:text-primary sm:text-xl">
           {name}
         </h3>
         {blurb && (
-          <p className="line-clamp-2 text-xs font-light leading-relaxed text-ink/70 sm:text-sm">
+          <p className="line-clamp-2 text-xs font-normal leading-relaxed text-ink/70 sm:text-sm">
             {blurb}
           </p>
         )}
-        <div className="mt-auto border-t border-gold/30 pt-3 pb-1">
+        <div className="mt-auto border-t border-marigold/30 pt-3 pb-1">
           <PriceDisplay
             priceMode={product?.priceMode ?? demo?.priceMode}
             price={product?.price ?? demo?.price}
