@@ -4,7 +4,6 @@ import React, { useState } from 'react'
 
 import { cn } from '@/utilities/ui'
 
-const ROMAN = ['I', 'II', 'III', 'IV']
 
 type Step = { kicker: string; title: string; body: string; phase: string; caption: string }
 
@@ -57,7 +56,7 @@ export const OpeningRitual: React.FC<{ steps: Step[]; children: React.ReactNode 
                     isActive ? 'bg-primary text-marigold-light' : 'bg-cream text-primary',
                   )}
                 >
-                  {ROMAN[i]}
+                  {i + 1}
                 </span>
                 <span>
                   <span className="eyebrow mb-1 block !tracking-[0.1em]">{step.kicker}</span>

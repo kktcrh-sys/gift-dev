@@ -33,7 +33,6 @@ const buttonPrimary = buttonVariants({ size: 'lg' })
 const buttonOutline = buttonVariants({ variant: 'outline', size: 'lg' })
 
 const searchHref = (q: string) => `/search?q=${encodeURIComponent(q)}`
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
 const isMedia = (value: unknown): value is MediaDoc => typeof value === 'object' && value !== null
 
@@ -289,7 +288,7 @@ const Occasions: React.FC<Props> = ({ data }) => {
           </p>
         </div>
         <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((item, i) => (
+          {items.map((item) => (
             <li key={item.name}>
               <Link
                 href={item.href}
@@ -317,9 +316,6 @@ const Occasions: React.FC<Props> = ({ data }) => {
                     </span>
                   </span>
                   <span className="block p-6">
-                    <span className="mb-1 block font-heading text-sm font-semibold tracking-wider text-marigold-text">
-                      {ROMAN[i]}.
-                    </span>
                     <span className="mb-2 block font-heading text-2xl text-cocoa transition-colors duration-300 group-hover:text-primary">
                       {item.name}
                     </span>
@@ -386,7 +382,7 @@ const Categories: React.FC<Props> = ({ data }) => {
           align="center"
         />
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {items.map((category, i) => {
+          {items.map((category) => {
             const isReal = 'slug' in category
             const image = isReal && isMedia(category.image) ? category.image : null
             const tile = (
@@ -412,9 +408,6 @@ const Categories: React.FC<Props> = ({ data }) => {
                 />
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white">
                   <span>
-                    <span className="block font-label text-[0.6875rem] uppercase tracking-[0.1em] text-marigold">
-                      {ROMAN[i]}
-                    </span>
                     <span className="block font-heading text-2xl leading-tight sm:text-3xl">
                       {category.name}
                     </span>
@@ -638,7 +631,7 @@ const HowItWorks: React.FC = () => (
           return (
             <li key={step.title} className="bg-cocoa p-8 lg:p-10">
               <div className="mb-6 flex items-center justify-between">
-                <span className="font-heading text-5xl font-normal text-marigold">{ROMAN[i]}.</span>
+                <span className="font-heading text-5xl font-normal text-marigold">{i + 1}</span>
                 <Icon className="size-6 text-marigold" strokeWidth={1.25} aria-hidden />
               </div>
               <h3 className="font-heading text-3xl text-marigold-light">
