@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
 /**
- * The same code runs as two deployments (see CLAUDE.md, "Two deployments"):
+ * The same code runs as two deployments (see README, "Overview"):
  *
  *   APP_MODE=site   the public shop: no admin panel, no Payload API, no preview routes
  *   APP_MODE=admin  the private admin app: everything, kept out of search engines

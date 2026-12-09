@@ -22,7 +22,7 @@ const summariseItems: FieldHook = ({ data }) => {
 /**
  * Customer enquiries (contains PII). There is no public API access at all:
  * the site's enquiry server action creates them with overrideAccess after
- * Turnstile, rate limiting and validation (phase 3).
+ * Turnstile, rate limiting and validation.
  */
 export const Enquiries: CollectionConfig<'enquiries'> = {
   slug: 'enquiries',

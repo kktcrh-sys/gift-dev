@@ -2,9 +2,7 @@
 
 A catalogue-only gifting site (prices in ₹ incl. GST). Visitors browse gifts, build an **enquiry list** and send one enquiry, or ask on WhatsApp or by phone. There is no cart, checkout or customer account. Staff manage everything in the admin and work enquiries there.
 
-Payload CMS 3 + Next.js (App Router) + Postgres (Neon) + Vercel Blob. One codebase, deployed twice: the public **shop** (`APP_MODE=site`) and the private **admin** (`APP_MODE=admin`). Project notes for developers and agents are in the workspace `CLAUDE.md`.
-
-Day-to-day use of the admin (adding products, what shows where, working enquiries): see [`../docs/usage-guide.md`](../docs/usage-guide.md).
+Payload CMS 3 + Next.js (App Router) + Postgres (Neon) + Vercel Blob. One codebase, deployed twice: the public **shop** (`APP_MODE=site`) and the private **admin** (`APP_MODE=admin`).
 
 ## Run it locally
 1. Node 24, then `npm install`.
@@ -41,7 +39,7 @@ See `.env.example`. The important ones: `DATABASE_URL` (pooled) and `DATABASE_UR
 The schema is owned by Payload and never auto-pushed. Change a collection, then `npm run migrate:create -- <name>`, commit the file in `src/migrations/`, and `npm run migrate`. The admin's production build runs migrations and refreshes the shop's read-only database permissions (`npm run site-role`) by itself. Sample content: `npm run seed` and `npm run seed:clean`.
 
 ## Deploy
-From `web/`: link the right project (`npx vercel link --yes --project gift` for the shop, `gift-admin` for the admin), check `.vercel/project.json`, then `npx vercel deploy --prod -y`. Always deploy the admin first when a migration is included.
+From the repo root: link the right project (`npx vercel link --yes --project gift` for the shop, `gift-admin` for the admin), check `.vercel/project.json`, then `npx vercel deploy --prod -y`. Always deploy the admin first when a migration is included.
 
 ## Checks
 `npx tsc --noEmit`, `npm run lint`, `npm run build` (not while `next dev` is running).

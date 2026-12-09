@@ -1,5 +1,5 @@
 build
-dist / media
+dist
 node_modules
 .DS_Store
 .env
@@ -24,7 +24,8 @@ node_modules/
 
 # TypeScript incremental build cache
 tsconfig.tsbuildinfo
-.env*
+.env.*
+!.env.example
 .next-test
 
 # Design reference exported from Stitch (large, shows the placeholder brand): not for git

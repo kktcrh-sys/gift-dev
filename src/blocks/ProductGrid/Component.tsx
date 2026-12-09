@@ -11,7 +11,7 @@ import { docPath } from '@/utilities/docPath'
 const idOf = (value: number | { id: number } | null | undefined) =>
   typeof value === 'object' ? value?.id : value
 
-// Basic grid; the full product card (price display, enquiry button) comes in phase 2.
+// Basic grid of product cards.
 export const ProductGridBlock: React.FC<ProductGridBlockProps> = async (props) => {
   const { heading, source, limit } = props
   const payload = await getPayload({ config: configPromise })
