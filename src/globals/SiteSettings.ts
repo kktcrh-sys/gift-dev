@@ -2,7 +2,7 @@ import type { GlobalConfig, TextFieldSingleValidation } from 'payload'
 
 import { anyone } from '@/access/anyone'
 import { isManager } from '@/access/roles'
-import { DEFAULT_GST_LABEL } from '@/lib/config'
+import { BRAND_NAME, DEFAULT_GST_LABEL } from '@/lib/config'
 import { revalidateGlobal } from './revalidateGlobal'
 
 // wa.me needs the full international number as digits only, e.g. 919876543210
@@ -20,7 +20,7 @@ export const SiteSettings: GlobalConfig = {
       name: 'siteName',
       type: 'text',
       required: true,
-      defaultValue: 'Gift',
+      defaultValue: BRAND_NAME,
     },
     {
       name: 'logo',
