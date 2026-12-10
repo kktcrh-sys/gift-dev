@@ -1,4 +1,4 @@
-import { ArrowRight, Gift, ListChecks, MessageCircle, Phone, Send, Handshake } from 'lucide-react'
+import { ArrowRight, Check, ListChecks, MessageCircle, Phone, Send, Handshake } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 
@@ -8,11 +8,12 @@ import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
 import { ProductCard } from '@/components/ProductCard'
 import { CategoryFilterGrid } from '@/components/home/CategoryFilterGrid'
+import { HeroArt } from '@/components/home/HeroArt'
 import { OpeningRitual } from '@/components/home/OpeningRitual'
+import { TileArt } from '@/components/home/TileArt'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { FAQBlock } from '@/blocks/FAQ/Component'
 import {
-  demoBudgets,
   demoCategories,
   demoCollection,
   demoOccasions,
@@ -33,6 +34,17 @@ const buttonPrimary = buttonVariants({ size: 'lg' })
 const buttonOutline = buttonVariants({ variant: 'outline', size: 'lg' })
 
 const searchHref = (q: string) => `/search?q=${encodeURIComponent(q)}`
+
+const occasionBlurbs: Record<string, string> = {
+  diwali: 'Sweets, diyas and hampers for the festival of lights.',
+  weddings: 'Favours and hampers for the couple, family and guests.',
+  'work anniversaries': 'A thank-you your team will remember.',
+  birthdays: 'Joyful, personal gifts for every age.',
+  housewarming: 'Warm wishes for a new home.',
+  'raksha bandhan': 'Rakhi gifts that say it with love.',
+  'corporate events': 'Welcome kits and thank-yous for your guests.',
+}
+const occasionBlurb = (name: string) => occasionBlurbs[name.trim().toLowerCase()]
 
 const isMedia = (value: unknown): value is MediaDoc => typeof value === 'object' && value !== null
 
@@ -127,7 +139,8 @@ const Framed: React.FC<{
   label?: { kicker: string; text: string }
   labelSide?: 'left' | 'right'
   tag?: string
-}> = ({ image, priority, ratio = 'aspect-[4/5]', label, labelSide = 'left', tag }) => (
+  art?: React.ReactNode
+}> = ({ image, priority, ratio = 'aspect-[4/5]', label, labelSide = 'left', tag, art }) => (
   <div className="relative border border-marigold/40 bg-white p-3 shadow-xl sm:p-4 rounded-3xl">
     <div className={cn('relative overflow-hidden border border-marigold/20 bg-secondary rounded-2xl', ratio)}>
       {image ? (
@@ -139,12 +152,7 @@ const Framed: React.FC<{
           imgClassName="object-cover transition-transform duration-1000 hover:scale-105"
         />
       ) : (
-        <div
-          aria-hidden
-          className="flex size-full items-center justify-center bg-linear-to-br from-secondary to-accent"
-        >
-          <Gift className="size-16 text-marigold-text/40" strokeWidth={0.75} />
-        </div>
+        (art ?? <TileArt name="gift" index={0} />)
       )}
     </div>
     {tag && (
@@ -188,48 +196,52 @@ const Hero: React.FC<Props> = ({ data, settings }) => {
       <div className="container grid items-center gap-12 py-14 lg:grid-cols-12 lg:gap-16 lg:py-24">
         <div className="flex max-w-2xl flex-col justify-center lg:col-span-6">
           <p className="eyebrow mb-5 flex items-center gap-3">
-            <span aria-hidden className="h-px w-8 bg-marigold" /> Wedding &amp; corporate gifting
+            <span aria-hidden className="h-px w-8 bg-marigold" /> Gifts for teams, clients &amp; celebrations
           </p>
-          <h1 className="mb-6 text-4xl font-normal leading-[1.04] tracking-tight text-cocoa sm:text-6xl lg:text-[66px]">
-            <Headline text={banner?.headline || 'The right gift for every occasion.'} />
+          <h1 className="mb-6 text-4xl font-normal leading-[1.08] tracking-tight text-cocoa sm:text-6xl lg:text-[62px]">
+            <Headline text={banner?.headline || 'Gifts that make every celebration feel special.'} />
           </h1>
-          <p className="mb-6 font-heading text-xl font-normal italic leading-relaxed text-ink/80 sm:text-2xl">
-            Thoughtful gifts for teams, clients and celebrations.
+          <p className="mb-10 max-w-lg text-base font-normal leading-relaxed text-ink/80 sm:text-lg">
+            Thoughtfully chosen and beautifully packed. Shortlist what you like, send one enquiry and
+            we reply with a quote. No payment online.
           </p>
-          <p className="mb-10 max-w-lg text-sm font-normal leading-relaxed text-ink/75">
-            Browse the catalogue, shortlist what you like and send one enquiry. No payment online:
-            our team replies with a quote.
-          </p>
-          <div className="mb-12 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:gap-5">
-            {banner?.link ? (
-              <CMSLink {...banner.link} appearance="default" size="lg" className={heroButton} />
-            ) : (
-              <a href="#categories" className={heroButton}>
-                Browse gifts <span className="text-marigold-light">✦</span>
-              </a>
-            )}
+          <div className="mb-10 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:gap-5">
             {whatsapp ? (
               <a
                 href={whatsapp}
-                className={heroButtonOutline}
+                className={heroButton}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle className="size-4" /> Ask on WhatsApp
+                <MessageCircle className="size-5" aria-hidden /> Chat on WhatsApp
+              </a>
+            ) : banner?.link ? (
+              <CMSLink {...banner.link} appearance="default" size="lg" className={heroButton} />
+            ) : (
+              <a href="#categories" className={heroButton}>
+                Browse gifts
+              </a>
+            )}
+            {whatsapp ? (
+              <a href="#categories" className={heroButtonOutline}>
+                Browse gifts
               </a>
             ) : (
-              <Link href="/search" className={heroButtonOutline}>
-                Search the catalogue
+              <Link href="/enquiry" className={heroButtonOutline}>
+                Start an enquiry
               </Link>
             )}
           </div>
-          <p className="flex items-center gap-4 border-t border-marigold/25 pt-6 font-label text-xs uppercase tracking-[0.06em] text-ink/70">
-            <span
-              aria-hidden
-              className="size-2 shrink-0 rounded-full border border-marigold bg-marigold/60"
-            />
-            Bulk pricing · Personalisation · Quote by enquiry
-          </p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 border-t border-marigold/30 pt-6 text-sm font-semibold text-cocoa">
+            {['Bulk pricing', 'Personalised gifts', 'Packed with care'].map((point) => (
+              <li key={point} className="flex items-center gap-2">
+                <span className="flex size-5 items-center justify-center rounded-full bg-marigold/30">
+                  <Check className="size-3" strokeWidth={3} aria-hidden />
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="lg:col-span-6">
@@ -237,7 +249,7 @@ const Hero: React.FC<Props> = ({ data, settings }) => {
             image={image}
             priority
             ratio="aspect-[16/10]"
-            tag="Quote by enquiry"
+            art={<HeroArt />}
             label={
               data.latest[0]
                 ? { kicker: 'New in the catalogue', text: data.latest[0].name }
@@ -246,6 +258,7 @@ const Hero: React.FC<Props> = ({ data, settings }) => {
           />
         </div>
       </div>
+      <div aria-hidden className="garland" />
     </section>
   )
 }
@@ -288,7 +301,7 @@ const Occasions: React.FC<Props> = ({ data }) => {
           </p>
         </div>
         <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((item) => (
+          {items.map((item, idx) => (
             <li key={item.name}>
               <Link
                 href={item.href}
@@ -304,24 +317,18 @@ const Occasions: React.FC<Props> = ({ data }) => {
                         imgClassName="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     ) : (
-                      <span
-                        aria-hidden
-                        className="flex size-full items-center justify-center bg-linear-to-br from-secondary to-accent"
-                      >
-                        <Gift className="size-10 text-marigold-text/40" strokeWidth={1} />
-                      </span>
+                      <TileArt name={item.name} index={idx} />
                     )}
-                    <span className="absolute left-3 top-3 border border-marigold/40 bg-cocoa/90 px-2.5 py-1 font-label text-[0.6875rem] uppercase tracking-wider text-marigold-light rounded-full">
-                      Occasion
-                    </span>
                   </span>
                   <span className="block p-6">
                     <span className="mb-2 block font-heading text-2xl text-cocoa transition-colors duration-300 group-hover:text-primary">
                       {item.name}
                     </span>
-                    <span className="block text-xs font-normal leading-relaxed text-ink/75">
-                      Browse gifts for {item.name.toLowerCase()}.
-                    </span>
+                    {occasionBlurb(item.name) && (
+                      <span className="block text-sm font-normal leading-relaxed text-ink/75">
+                        {occasionBlurb(item.name)}
+                      </span>
+                    )}
                   </span>
                 </span>
                 <span className="inline-flex items-center p-6 pt-0 font-label text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-primary transition-colors duration-300 group-hover:text-marigold-text">
@@ -331,33 +338,18 @@ const Occasions: React.FC<Props> = ({ data }) => {
             </li>
           ))}
         </ul>
-        <div className="mt-10 grid gap-6 sm:mt-12 md:grid-cols-2">
-          <div>
-            <p className="eyebrow mb-3">Gifts for</p>
-            <div className="flex flex-wrap gap-2">
-              {demoRecipients.map((name) => (
-                <Link
-                  key={name}
-                  href={searchHref(name)}
-                  className="inline-flex h-10 items-center rounded-full border border-marigold/50 bg-ivory px-4 font-label text-sm font-bold text-ink transition-colors hover:border-primary hover:bg-primary hover:text-ivory"
-                >
-                  {name}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="eyebrow mb-3">Budget</p>
-            <div className="flex flex-wrap gap-2">
-              {demoBudgets.map((name) => (
-                <span
-                  key={name}
-                  className="inline-flex h-10 items-center rounded-full bg-blush px-4 font-label text-sm font-bold text-cocoa"
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
+        <div className="mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:items-center sm:gap-5">
+          <p className="eyebrow shrink-0">Gifts for</p>
+          <div className="flex flex-wrap gap-2">
+            {demoRecipients.map((name) => (
+              <Link
+                key={name}
+                href={searchHref(name)}
+                className="inline-flex h-10 items-center rounded-full border border-marigold/50 bg-ivory px-4 font-label text-sm font-bold text-ink transition-colors hover:border-primary hover:bg-primary hover:text-ivory"
+              >
+                {name}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
@@ -382,7 +374,7 @@ const Categories: React.FC<Props> = ({ data }) => {
           align="center"
         />
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {items.map((category) => {
+          {items.map((category, idx) => {
             const isReal = 'slug' in category
             const image = isReal && isMedia(category.image) ? category.image : null
             const tile = (
@@ -395,12 +387,7 @@ const Categories: React.FC<Props> = ({ data }) => {
                     imgClassName="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (
-                  <span
-                    aria-hidden
-                    className="flex size-full items-center justify-center bg-linear-to-br from-secondary to-accent"
-                  >
-                    <Gift className="size-10 text-marigold-text/40" strokeWidth={0.75} />
-                  </span>
+                  <TileArt name={category.name} index={idx} />
                 )}
                 <span
                   aria-hidden
@@ -595,12 +582,7 @@ const Ritual: React.FC<Props> = ({ data }) => {
                 imgClassName="object-cover"
               />
             ) : (
-              <div
-                aria-hidden
-                className="flex size-full items-center justify-center bg-linear-to-br from-secondary to-accent"
-              >
-                <Gift className="size-16 text-marigold-text/40" strokeWidth={0.75} />
-              </div>
+              <TileArt name="gift" index={1} />
             )}
           </div>
         </OpeningRitual>
@@ -615,7 +597,7 @@ const HowItWorks: React.FC = () => (
   <section
     id="how-it-works"
     aria-labelledby="how-heading"
-    className="scroll-mt-20 bg-cocoa py-24"
+    className="scroll-mt-20 bg-blush/60 py-24"
   >
     <div className="container">
       <Heading
@@ -623,22 +605,23 @@ const HowItWorks: React.FC = () => (
         title="How it works"
         id="how-heading"
         align="center"
-        dark
       />
-      <ol className="grid gap-px border border-marigold/30 bg-marigold/30 md:grid-cols-3 overflow-hidden rounded-2xl">
+      <ol className="grid gap-5 md:grid-cols-3">
         {howItWorks.map((step, i) => {
           const Icon = stepIcons[i]
           return (
-            <li key={step.title} className="bg-cocoa p-8 lg:p-10">
+            <li key={step.title} className="deckle p-7 lg:p-9">
               <div className="mb-6 flex items-center justify-between">
-                <span className="font-heading text-5xl font-normal text-marigold">{i + 1}</span>
-                <Icon className="size-6 text-marigold" strokeWidth={1.25} aria-hidden />
+                <span className="flex size-12 items-center justify-center rounded-full bg-primary font-heading text-2xl text-ivory">
+                  {i + 1}
+                </span>
+                <Icon className="size-7 text-marigold-text" strokeWidth={1.5} aria-hidden />
               </div>
-              <h3 className="font-heading text-3xl text-marigold-light">
+              <h3 className="font-heading text-2xl text-cocoa lg:text-3xl">
                 <span className="sr-only">Step {i + 1}: </span>
                 {step.title}
               </h3>
-              <p className="mt-3 text-sm font-normal leading-relaxed text-cream/75">
+              <p className="mt-3 text-base font-normal leading-relaxed text-ink/75">
                 {step.body}
               </p>
             </li>

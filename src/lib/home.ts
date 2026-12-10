@@ -61,6 +61,7 @@ export async function getHomeData(): Promise<HomeData> {
     payload.find({
       collection: 'tags',
       where: { type: { equals: 'occasion' } },
+      sort: 'createdAt', // in the order you added them, so the most important come first
       limit: 8,
       depth: 1,
       overrideAccess: false,

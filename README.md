@@ -43,3 +43,7 @@ From the repo root: link the right project (`npx vercel link --yes --project gif
 
 ## Checks
 `npx tsc --noEmit`, `npm run lint`, `npm run build` (not while `next dev` is running).
+
+## Starter catalogue
+
+On the first successful build, `scripts/curate.ts` adds starter categories, occasions, about 25 products (no photos, "Price on request") and three featured collections. It runs only once. Edit or delete anything in `/admin`; it will not come back. Products without photos show an illustrated placeholder until you add pictures.

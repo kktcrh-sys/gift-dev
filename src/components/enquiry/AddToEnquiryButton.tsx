@@ -51,7 +51,7 @@ export const AddToEnquiryButton: React.FC<Props> = ({ product, className }) => {
         className,
       )}
     >
-      <Plus className="size-4" aria-hidden />
+      <Plus className="hidden size-4 sm:block" aria-hidden />
       <span className="sm:hidden">Add to enquiry</span>
       <span className="hidden sm:inline">Add to enquiry list</span>
     </button>

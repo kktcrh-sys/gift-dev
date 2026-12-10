@@ -4,11 +4,15 @@ import React, { useState } from 'react'
 
 import type { Media as MediaDoc } from '@/payload-types'
 
+import { TileArt } from '@/components/home/TileArt'
 import { Media } from '@/components/Media'
 import { cn } from '@/utilities/ui'
 
 /** Main photo with clickable thumbnails. Shows just the photo when there is only one. */
-export const ProductGallery: React.FC<{ images: MediaDoc[] }> = ({ images }) => {
+export const ProductGallery: React.FC<{ images: MediaDoc[]; name?: string }> = ({
+  images,
+  name = '',
+}) => {
   const [active, setActive] = useState(0)
   const current = images[active] ?? images[0]
 
@@ -16,6 +20,7 @@ export const ProductGallery: React.FC<{ images: MediaDoc[] }> = ({ images }) => 
     <div>
       <div className="deckle p-3">
         <div className="relative aspect-square overflow-hidden bg-muted">
+          {!current && <TileArt name={name} index={1} />}
           {current && (
             <Media
               key={current.id}

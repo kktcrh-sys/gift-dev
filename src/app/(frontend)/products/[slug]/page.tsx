@@ -191,7 +191,7 @@ export default async function ProductPage({ params }: Args) {
       </nav>
 
       <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
-        <ProductGallery images={images} />
+        <ProductGallery images={images} name={product.name} />
 
         <div className="space-y-6">
           <header>

@@ -1,4 +1,3 @@
-import { Gift } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 
@@ -6,6 +5,7 @@ import type { Product } from '@/payload-types'
 
 import { AddToEnquiryButton } from '@/components/enquiry/AddToEnquiryButton'
 import { Media } from '@/components/Media'
+import { TileArt } from '@/components/home/TileArt'
 import { PriceDisplay } from '@/components/PriceDisplay'
 import type { DemoProduct } from '@/lib/demoContent'
 import { docPath } from '@/utilities/docPath'
@@ -19,14 +19,9 @@ type Props = {
   gstLabel?: string | null
 }
 
-/** Neutral panel with a gift icon, used while a product has no photo (and for sample content). */
-const Placeholder: React.FC = () => (
-  <div
-    aria-hidden
-    className="flex h-full w-full items-center justify-center bg-linear-to-br from-secondary to-accent"
-  >
-    <Gift className="size-10 text-marigold-text/50" strokeWidth={1} />
-  </div>
+/** Warm illustrated panel, used while a product has no photo (and for sample content). */
+const Placeholder: React.FC<{ name: string; seed: number }> = ({ name, seed }) => (
+  <TileArt name={name} index={seed} />
 )
 
 export const ProductCard: React.FC<Props> = ({ product, demo, gstLabel }) => {
@@ -48,7 +43,7 @@ export const ProductCard: React.FC<Props> = ({ product, demo, gstLabel }) => {
             imgClassName="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
-          <Placeholder />
+          <Placeholder name={name} seed={product?.id ?? 0} />
         )}
         {moq ? (
           <span className="absolute left-3 top-3 border border-marigold/50 bg-cocoa px-2.5 py-1 font-label text-[0.6875rem] font-semibold uppercase tracking-wider text-marigold-light rounded-full">
@@ -62,11 +57,6 @@ export const ProductCard: React.FC<Props> = ({ product, demo, gstLabel }) => {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-1.5">
-        {product?.sku && (
-          <p className="font-label text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-marigold-text">
-            {product.sku}
-          </p>
-        )}
         <h3 className="font-heading text-lg font-medium leading-snug text-cocoa transition-colors group-hover:text-primary sm:text-xl">
           {name}
         </h3>

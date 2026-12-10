@@ -22,6 +22,23 @@ export default async function EnquiryPage() {
         Check your list, add your details and send. There is no payment on this website: our team
         replies with a quote.
       </p>
+      <ol className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
+        {[
+          ['1', 'Send your list', 'Tell us the gifts, quantities and your date.'],
+          ['2', 'We prepare a quote', 'Our team checks options, personalisation and delivery.'],
+          ['3', 'You confirm', 'We reply with your quote and the next steps.'],
+        ].map(([n, title, body]) => (
+          <li key={n} className="flex gap-3 rounded-2xl bg-blush/60 p-4">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-ivory">
+              {n}
+            </span>
+            <span>
+              <span className="block font-semibold text-cocoa">{title}</span>
+              <span className="block text-sm text-ink/75">{body}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
       <div className="mt-10">
         <EnquiryForm
           whatsappNumber={settings.whatsappNumber}

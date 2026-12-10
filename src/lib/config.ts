@@ -10,7 +10,7 @@ export const BRAND_NAME = 'Tishya House'
  * Link-preview image (made by scripts/og-screenshot.mjs). WhatsApp and others cache images by
  * address, so bump the version after replacing the file.
  */
-export const OG_IMAGE_PATH = '/og-image.jpg?v=4'
+export const OG_IMAGE_PATH = '/og-image.jpg?v=5'
 
 /** priceMode a new product starts with. */
 export const DEFAULT_PRICE_MODE: PriceMode = 'startingFrom'

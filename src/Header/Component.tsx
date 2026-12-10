@@ -12,8 +12,10 @@ import { getCachedGlobal } from '@/utilities/getGlobals'
 
 // Shown until the client adds links under Navigation in the admin
 const fallbackLinks = [
+  { label: 'Occasions', href: '/#occasions' },
   { label: 'Categories', href: '/#categories' },
   { label: 'Collections', href: '/#collections' },
+  { label: 'How it works', href: '/#how-it-works' },
 ]
 
 const linkClasses =

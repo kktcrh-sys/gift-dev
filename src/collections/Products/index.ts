@@ -133,9 +133,10 @@ export const Products: CollectionConfig<'products'> = {
               type: 'upload',
               relationTo: 'media',
               hasMany: true,
-              required: true,
+              required: false,
               admin: {
-                description: 'The first image is the main one. Every image must have alt text.',
+                description:
+                  'The first image is the main one. Every image must have alt text. Until you add photos, shoppers see a friendly illustrated placeholder.',
               },
             },
             {

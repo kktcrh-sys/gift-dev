@@ -208,9 +208,9 @@ export interface Product {
    */
   sku: string;
   /**
-   * The first image is the main one. Every image must have alt text.
+   * The first image is the main one. Every image must have alt text. Until you add photos, shoppers see a friendly illustrated placeholder.
    */
-  images: (number | Media)[];
+  images?: (number | Media)[] | null;
   /**
    * One or two lines for product cards.
    */
