@@ -194,8 +194,8 @@ const Hero: React.FC<Props> = ({ data, settings }) => {
 
   return (
     <section className="glow-warm relative overflow-hidden border-b border-marigold/25 bg-ivory">
-      <Rangoli className="absolute -right-44 -top-48 size-[26rem] text-marigold/25 lg:-right-20 lg:-top-24 lg:size-[34rem] lg:text-marigold/40" />
-      <Rangoli className="absolute -bottom-40 -left-32 size-[22rem] text-primary/15 lg:size-[28rem]" />
+      <Rangoli className="absolute -right-52 -top-56 size-[28rem] text-marigold/30 lg:hidden" />
+      <Rangoli className="absolute -bottom-44 -left-36 size-[24rem] text-primary/15 lg:size-[30rem]" />
       <div className="container relative z-10 grid items-center gap-12 py-14 lg:grid-cols-12 lg:gap-16 lg:py-24">
         <div className="flex max-w-2xl flex-col justify-center lg:col-span-6">
           <p className="eyebrow mb-5 flex items-center gap-3">
@@ -247,7 +247,8 @@ const Hero: React.FC<Props> = ({ data, settings }) => {
           </ul>
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="relative lg:col-span-6">
+          <Rangoli className="absolute left-1/2 top-1/2 size-[135%] max-w-none -translate-x-1/2 -translate-y-1/2 text-marigold/80" />
           <Framed
             image={image}
             priority
@@ -602,8 +603,8 @@ const HowItWorks: React.FC = () => (
     aria-labelledby="how-heading"
     className="relative scroll-mt-20 overflow-hidden bg-blush/60 py-24"
   >
-    <Rangoli className="absolute -left-40 top-10 size-[26rem] text-marigold/35" />
-    <Rangoli className="absolute -bottom-44 -right-36 size-[30rem] text-primary/15" />
+    <Rangoli className="absolute -left-44 top-6 size-[28rem] text-marigold/55" />
+    <Rangoli className="absolute -bottom-48 -right-40 size-[32rem] text-primary/25" />
     <div className="container relative z-10">
       <Heading
         eyebrow="Simple and personal"
@@ -652,7 +653,7 @@ const Bespoke: React.FC<Props> = ({ data, settings }) => {
       aria-labelledby="bespoke-heading"
       className="relative overflow-hidden border-b border-marigold/25 bg-cream py-24"
     >
-      <Rangoli className="absolute -right-40 -top-24 size-[28rem] text-marigold/35" />
+      <Rangoli className="absolute -right-44 -top-28 size-[30rem] text-marigold/55" />
       <div className="container relative z-10 grid items-center gap-14 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Framed

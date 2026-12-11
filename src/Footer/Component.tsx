@@ -26,7 +26,7 @@ export async function Footer() {
 
   return (
     <footer className="relative mt-auto overflow-hidden border-t border-marigold/40 bg-cocoa text-cream">
-      <Rangoli className="absolute -right-40 -top-40 size-[30rem] text-marigold/15" />
+      <Rangoli className="absolute -right-40 -top-40 size-[30rem] text-marigold/30" />
       <div className="container relative z-10 pt-20">
         <div className="mb-16 grid items-center gap-8 border-b border-marigold/25 pb-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
