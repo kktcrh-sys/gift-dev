@@ -44,8 +44,9 @@
   }
   /* Bunting strip used under the hero */
   .garland {
-    height: 18px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='18'%3E%3Cpolygon points='2,0 22,0 12,16' fill='%23c8452c'/%3E%3Cpolygon points='26,0 46,0 36,16' fill='%23f2a93b'/%3E%3C/svg%3E");
+    height: 34px;
+    /* A torana: marigold flowers and leaves hanging from a string */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='34'%3E%3Cpath d='M0 1.5 H72' stroke='%238a4f00' stroke-opacity='.45' stroke-width='1.2'/%3E%3Cg%3E%3Ccircle cx='18' cy='8' r='5.5' fill='%23f2a93b'/%3E%3Ccircle cx='18' cy='8' r='2.2' fill='%23c8452c'/%3E%3Cpath d='M18 14 q-6.5 8 0 17 q6.5 -9 0 -17z' fill='%23c8452c'/%3E%3Cpath d='M18 17 v11' stroke='%23fff6e8' stroke-width='.8' stroke-opacity='.7'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='54' cy='8' r='5.5' fill='%23c8452c'/%3E%3Ccircle cx='54' cy='8' r='2.2' fill='%23f2a93b'/%3E%3Cpath d='M54 14 q-6.5 8 0 17 q6.5 -9 0 -17z' fill='%23f2a93b'/%3E%3Cpath d='M54 17 v11' stroke='%234a2318' stroke-width='.8' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
     background-repeat: repeat-x;
     background-position: center top;
   }

@@ -10,6 +10,7 @@ import { ProductCard } from '@/components/ProductCard'
 import { CategoryFilterGrid } from '@/components/home/CategoryFilterGrid'
 import { HeroArt } from '@/components/home/HeroArt'
 import { OpeningRitual } from '@/components/home/OpeningRitual'
+import { Rangoli, RangoliMark } from '@/components/home/Rangoli'
 import { TileArt } from '@/components/home/TileArt'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { FAQBlock } from '@/blocks/FAQ/Component'
@@ -88,7 +89,7 @@ const Heading: React.FC<{
             dark && '!text-marigold',
           )}
         >
-          <span aria-hidden className="h-px w-8 bg-marigold" />
+          <RangoliMark className="size-4 text-marigold" />
           {eyebrow}
           {align === 'center' && <span aria-hidden className="h-px w-8 bg-marigold" />}
         </p>
@@ -193,10 +194,12 @@ const Hero: React.FC<Props> = ({ data, settings }) => {
 
   return (
     <section className="glow-warm relative overflow-hidden border-b border-marigold/25 bg-ivory">
-      <div className="container grid items-center gap-12 py-14 lg:grid-cols-12 lg:gap-16 lg:py-24">
+      <Rangoli className="absolute -right-44 -top-48 size-[26rem] text-marigold/25 lg:-right-20 lg:-top-24 lg:size-[34rem] lg:text-marigold/40" />
+      <Rangoli className="absolute -bottom-40 -left-32 size-[22rem] text-primary/15 lg:size-[28rem]" />
+      <div className="container relative z-10 grid items-center gap-12 py-14 lg:grid-cols-12 lg:gap-16 lg:py-24">
         <div className="flex max-w-2xl flex-col justify-center lg:col-span-6">
           <p className="eyebrow mb-5 flex items-center gap-3">
-            <span aria-hidden className="h-px w-8 bg-marigold" /> Gifts for teams, clients &amp; celebrations
+            <RangoliMark className="size-4 text-marigold" /> Gifts for teams, clients &amp; celebrations
           </p>
           <h1 className="mb-6 text-4xl font-normal leading-[1.08] tracking-tight text-cocoa sm:text-6xl lg:text-[62px]">
             <Headline text={banner?.headline || 'Gifts that make every celebration feel special.'} />
@@ -597,9 +600,11 @@ const HowItWorks: React.FC = () => (
   <section
     id="how-it-works"
     aria-labelledby="how-heading"
-    className="scroll-mt-20 bg-blush/60 py-24"
+    className="relative scroll-mt-20 overflow-hidden bg-blush/60 py-24"
   >
-    <div className="container">
+    <Rangoli className="absolute -left-40 top-10 size-[26rem] text-marigold/35" />
+    <Rangoli className="absolute -bottom-44 -right-36 size-[30rem] text-primary/15" />
+    <div className="container relative z-10">
       <Heading
         eyebrow="Simple and personal"
         title="How it works"
@@ -645,9 +650,10 @@ const Bespoke: React.FC<Props> = ({ data, settings }) => {
   return (
     <section
       aria-labelledby="bespoke-heading"
-      className="border-b border-marigold/25 bg-cream py-24"
+      className="relative overflow-hidden border-b border-marigold/25 bg-cream py-24"
     >
-      <div className="container grid items-center gap-14 lg:grid-cols-12">
+      <Rangoli className="absolute -right-40 -top-24 size-[28rem] text-marigold/35" />
+      <div className="container relative z-10 grid items-center gap-14 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <Framed
             image={image}

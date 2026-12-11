@@ -4,6 +4,7 @@ import React from 'react'
 
 import { CookieSettingsButton } from '@/components/Analytics/CookieSettingsButton'
 import { buttonVariants } from '@/components/ui/button-variants'
+import { Rangoli } from '@/components/home/Rangoli'
 import { CMSLink } from '@/components/Link'
 import { Logo } from '@/components/Logo/Logo'
 import { telHref, whatsappHref } from '@/lib/contact'
@@ -24,8 +25,9 @@ export async function Footer() {
   const headClass = 'eyebrow mb-2 !text-marigold !tracking-[0.1em]'
 
   return (
-    <footer className="mt-auto border-t border-marigold/40 bg-cocoa text-cream">
-      <div className="container pt-20">
+    <footer className="relative mt-auto overflow-hidden border-t border-marigold/40 bg-cocoa text-cream">
+      <Rangoli className="absolute -right-40 -top-40 size-[30rem] text-marigold/15" />
+      <div className="container relative z-10 pt-20">
         <div className="mb-16 grid items-center gap-8 border-b border-marigold/25 pb-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="eyebrow mb-2 !text-marigold">Enquiries</p>
